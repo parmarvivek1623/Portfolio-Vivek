@@ -4,24 +4,33 @@
     <meta charset="UTF-8" />
     <title>Vivek Parmar | Android Application Developer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Vivek Parmar - Android Application Developer from Gujarat, India." />
+    <meta name="description" content="Portfolio of Vivek Parmar — Junior Software Engineer (Android Developer) with production apps in Kotlin, Jetpack Compose, MVVM, Accessibility Services, and AI workflows." />
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <style>
         :root {
-            --bg: #020617;
-            --bg-alt: #050816;
-            --card: #0b1220;
+            --bg: #030712;
+            --bg-elevated: #0b1120;
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-strong: rgba(15, 23, 42, 0.92);
             --accent: #22c55e;
-            --accent-alt: #22d3ee;
-            --accent-soft: rgba(34, 197, 94, 0.15);
-            --text-main: #f9fafb;
-            --text-muted: #a1a1aa; /* Lightened slightly for better readability */
-            --border-soft: #1f2937;
-            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
-            --radius-xl: 18px;
+            --accent-cyan: #22d3ee;
+            --accent-indigo: #818cf8;
+            --accent-soft: rgba(34, 197, 94, 0.14);
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
+            --border-hover: rgba(34, 197, 94, 0.45);
+            --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
         }
 
         * {
@@ -30,296 +39,322 @@
             box-sizing: border-box;
         }
 
-        html, body {
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 84px;
         }
 
         body {
-            font-family: "Poppins", sans-serif;
-            background:
-                radial-gradient(circle at top left, rgba(56,189,248,0.1), transparent 55%),
-                radial-gradient(circle at top right, rgba(34,197,94,0.12), transparent 60%),
-                radial-gradient(circle at bottom, rgba(79,70,229,0.15), transparent 60%),
-                #020617;
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 15% -10%, rgba(34, 197, 94, 0.14), transparent 55%),
+                radial-gradient(ellipse 70% 45% at 85% 5%, rgba(34, 211, 238, 0.12), transparent 55%),
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(99, 102, 241, 0.12), transparent 60%);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a { color: inherit; text-decoration: none; }
+        /* Subtle developer grid backdrop */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 85%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-indigo));
+            z-index: 100;
+            transition: width 0.08s linear;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
         .wrapper {
-            max-width: 1200px; /* Widened for better modern screen alignment */
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 0 16px 60px;
+            padding: 0 20px;
             position: relative;
             z-index: 1;
         }
 
-        /* Background floating orbs */
-        .orb {
-            position: fixed;
-            border-radius: 999px;
-            filter: blur(40px);
-            opacity: 0.6;
-            z-index: 0;
-            pointer-events: none;
-            mix-blend-mode: screen;
-        }
-        .orb-1 {
-            width: 260px;
-            height: 260px;
-            background: rgba(34, 197, 94, 0.25);
-            top: -60px;
-            left: -40px;
-            animation: floatSlow 18s infinite alternate ease-in-out;
-        }
-        .orb-2 {
-            width: 280px;
-            height: 280px;
-            background: rgba(56, 189, 248, 0.25);
-            top: 40%;
-            right: -80px;
-            animation: floatSlow 22s infinite alternate ease-in-out;
-        }
-
-        @keyframes floatSlow {
-            0%   { transform: translate3d(0, 0, 0); }
-            50%  { transform: translate3d(20px, 40px, 0); }
-            100% { transform: translate3d(-10px, 60px, 0); }
-        }
-
-        /* Header / Nav */
+        /* Header / Navbar */
         header {
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 50;
             backdrop-filter: blur(18px);
-            background: linear-gradient(to bottom, rgba(2,6,23,0.98), rgba(2,6,23,0.8), transparent);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            -webkit-backdrop-filter: blur(18px);
+            background: rgba(3, 7, 18, 0.78);
+            border-bottom: 1px solid var(--border);
         }
 
         .nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 16px;
-            max-width: 1200px;
+            padding: 14px 20px;
+            max-width: 1180px;
             margin: 0 auto;
+            gap: 16px;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
-        .logo-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: conic-gradient(from 180deg, #22c55e, #22d3ee, #4c1d95, #22c55e);
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 800;
             color: #020617;
-            font-size: 18px;
-            box-shadow: 0 0 25px rgba(34, 197, 94, 0.65);
+            font-size: 16px;
+            box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
         }
 
         .logo-text {
-            font-weight: 600;
-            font-size: 16px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 24px;
+            align-items: center;
+            gap: 6px;
         }
 
         nav li a {
-            font-size: 14px;
+            font-size: 13.5px;
+            font-weight: 500;
             color: var(--text-muted);
-            position: relative;
+            padding: 7px 12px;
+            border-radius: 999px;
+            transition: color 0.2s ease, background 0.2s ease;
         }
 
         nav li a:hover,
         nav li a.active {
             color: var(--text-main);
+            background: rgba(148, 163, 184, 0.12);
         }
 
-        nav li a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #22c55e, #22d3ee);
-            transition: width 0.2s ease;
+        nav li a.active {
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.12);
         }
 
-        nav li a:hover::after,
-        nav li a.active::after {
-            width: 100%;
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #86efac;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #020617;
+            border-color: transparent;
         }
 
         .nav-toggle {
             display: none;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        /* Hero */
-        .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
-            gap: 24px;
-            align-items: center;
-            padding: 40px 0 32px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: -30px;
-            background: radial-gradient(circle at top, rgba(15,23,42,0.9), transparent 60%);
-            opacity: 0.7;
-            z-index: -1;
-        }
-
-        .hero-intro-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 3px 11px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.98);
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            box-shadow: 0 10px 30px rgba(15,23,42,0.8);
-        }
-
-        .hero-intro-badge span {
-            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
             align-items: center;
             justify-content: center;
-            width: 18px;
-            height: 18px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 36px;
+            align-items: center;
+            padding: 56px 0 36px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 14px;
             border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(34, 197, 94, 0.32);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            animation: pulseRing 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseRing {
+            0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+            70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
 
         .hero h1 {
-            font-size: clamp(32px, 5vw, 40px);
-            font-weight: 700;
-            margin-bottom: 6px;
+            font-size: clamp(34px, 4.8vw, 52px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            margin-bottom: 14px;
         }
 
-        .hero h1 span {
-            background: linear-gradient(120deg, #22c55e, #22d3ee, #a855f7);
+        .gradient-text {
+            background: linear-gradient(120deg, #4ade80, #22d3ee 55%, #a5b4fc);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: textGlow 6s ease-in-out infinite alternate;
         }
 
-        @keyframes textGlow {
-            0%   { text-shadow: 0 0 10px rgba(34,197,94,0.3); }
-            50%  { text-shadow: 0 0 24px rgba(56,189,248,0.4); }
-            100% { text-shadow: 0 0 18px rgba(168,85,247,0.4); }
+        .hero-role {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
         }
 
-        .hero-subtitle {
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+        .hero-role .mono-chip {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            color: #67e8f9;
         }
 
         .hero-text {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--text-muted);
-            max-width: 520px;
-            margin-bottom: 18px;
+            max-width: 580px;
+            margin-bottom: 24px;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .btn-primary,
         .btn-ghost {
-            padding: 9px 16px;
-            border-radius: 999px;
-            font-size: 13px;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: inherit;
             border: 1px solid transparent;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             cursor: pointer;
-            outline: none;
-            transition: all 0.18s ease-out;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #22c55e, #22d3ee);
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
             color: #020617;
-            font-weight: 600;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .btn-primary::after,
-        .btn-ghost::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 0 0, rgba(255,255,255,0.25), transparent 55%);
-            opacity: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            transform: translateX(-40%) translateY(-40%);
-        }
-
-        .btn-primary:hover::after,
-        .btn-ghost:hover::after {
-            opacity: 1;
-            transform: translateX(0) translateY(0);
+            box-shadow: 0 12px 30px rgba(34, 197, 94, 0.22);
         }
 
         .btn-primary:hover {
-            transform: translateY(-1px) scale(1.01);
-            box-shadow: 0 20px 40px rgba(34, 197, 94, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(34, 197, 94, 0.34);
         }
 
         .btn-ghost {
-            background: rgba(15, 23, 42, 0.96);
-            border-color: rgba(148, 163, 184, 0.5);
-            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.85);
+            border-color: var(--border);
+            color: var(--text-secondary);
         }
 
         .btn-ghost:hover {
-            border-color: rgba(148, 163, 184, 0.9);
+            transform: translateY(-2px);
+            border-color: rgba(148, 163, 184, 0.45);
             color: var(--text-main);
-            background: rgba(15, 23, 42, 0.98);
-            transform: translateY(-1px);
+            background: rgba(30, 41, 59, 0.8);
         }
 
         .social-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
             align-items: center;
+            gap: 12px;
             font-size: 13px;
             color: var(--text-muted);
         }
@@ -330,410 +365,649 @@
         }
 
         .social-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 999px;
-            border: 1px solid rgba(148, 163, 184, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            color: var(--text-muted);
-            cursor: pointer;
+            color: var(--text-secondary);
             transition: all 0.18s ease;
-            background: radial-gradient(circle at 30% 0, #020617, #020617);
         }
 
         .social-icon:hover {
-            color: #22c55e;
-            border-color: #22c55e;
-            box-shadow: 0 10px 25px rgba(34,197,94,0.4);
-            transform: translateY(-2px) scale(1.02);
+            color: #4ade80;
+            border-color: var(--border-hover);
+            background: rgba(34, 197, 94, 0.1);
+            transform: translateY(-2px);
         }
 
-        .hero-right {
-            display: flex;
-            justify-content: flex-end;
-            perspective: 1200px;
-        }
-
-        .profile-card {
-            width: 100%;
-            max-width: 360px;
-            background: radial-gradient(circle at top, #111827 0, #020617 55%);
-            border-radius: 26px;
-            padding: 18px 16px 18px;
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            box-shadow: var(--shadow-soft);
+        /* Hero Showcase Card */
+        .hero-card {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.96));
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: var(--shadow-card);
             position: relative;
             overflow: hidden;
         }
 
-        .profile-card::before {
+        .hero-card::before {
             content: "";
             position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            padding: 1px;
-            background: conic-gradient(from 200deg, rgba(34,197,94,0.6), rgba(56,189,248,0.3), rgba(129,140,248,0.4), rgba(34,197,94,0.7));
-            -webkit-mask:
-                linear-gradient(#000 0 0) content-box,
-                linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0.65;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.7), rgba(34, 197, 94, 0.7), transparent);
         }
 
-        .profile-top {
+        .hc-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
-        .profile-avatar {
+        .hc-identity {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .avatar-circle {
-            width: 46px;
-            height: 46px;
-            border-radius: 999px;
-            background: radial-gradient(circle at 30% 0, #22c55e 0, #22d3ee 55%, #4c1d95 100%);
+        .hc-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan), var(--accent-indigo));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 800;
+            font-size: 20px;
             color: #020617;
-            font-size: 22px;
+            flex-shrink: 0;
         }
 
-        .avatar-info {
-            font-size: 13px;
+        .hc-name {
+            font-weight: 700;
+            font-size: 15px;
         }
 
-        .avatar-info .name {
-            font-weight: 600;
-        }
-
-        .avatar-info .role {
-            color: var(--text-muted);
+        .hc-title {
             font-size: 12px;
+            color: var(--text-muted);
         }
 
-        .status-pill {
+        .playstore-badge {
             font-size: 11px;
-            padding: 4px 10px;
+            font-weight: 600;
+            padding: 5px 10px;
             border-radius: 999px;
-            background: rgba(22, 163, 74, 0.16);
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.4);
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            white-space: nowrap;
         }
 
-        .profile-body {
-            font-size: 12px;
-            color: var(--text-muted);
+        .hc-snapshot {
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 16px;
         }
 
-        .profile-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin: 12px 0;
-        }
-
-        .tag {
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.98);
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            color: var(--text-muted);
-        }
-
-        .profile-footer {
+        .hc-snapshot-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
-            margin-top: 10px;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 12.5px;
+        }
+
+        .hc-snapshot-row + .hc-snapshot-row {
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .hc-label {
             color: var(--text-muted);
         }
 
-        .highlight-number {
-            font-size: 14px;
+        .hc-value {
+            color: var(--text-main);
             font-weight: 600;
-            color: #a5b4fc;
+            text-align: right;
         }
 
-        /* Sections */
+        .hc-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .hc-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 17px;
+            font-weight: 800;
+            color: #67e8f9;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Section Layout */
         section {
-            padding: 24px 0;
+            padding: 42px 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section-kicker {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4ade80;
+            margin-bottom: 4px;
         }
 
         .section-title {
-            font-size: 18px;
-            margin-bottom: 6px;
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
         .section-subtitle {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--text-muted);
-            margin-bottom: 18px;
+            max-width: 540px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(148, 163, 184, 0.28);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
         }
 
         .grid-2 {
             display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
             gap: 18px;
-            align-items: start; /* Prevents cards from stretching vertically */
-        }
-
-        .card {
-            background: rgba(15, 23, 42, 0.97);
-            border-radius: var(--radius-xl);
-            padding: 16px 16px 14px;
-            border: 1px solid var(--border-soft);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.55);
-        }
-
-        .card-title {
-            font-size: 14px;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .card p {
-            font-size: 13px;
-            color: var(--text-muted);
+            align-items: stretch;
         }
 
         .pill-row {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 10px;
+            margin-top: 14px;
         }
 
         .pill {
-            font-size: 11px;
-            padding: 4px 8px;
+            font-size: 11.5px;
+            padding: 5px 11px;
             border-radius: 999px;
-            background: rgba(15,23,42,0.95);
-            border: 1px solid rgba(148,163,184,0.45);
-            color: var(--text-muted);
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
         }
 
         .what-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
             margin-top: 6px;
         }
 
         .what-item {
-            background: rgba(15,23,42,0.98);
-            border-radius: 14px;
-            padding: 10px;
-            border: 1px solid var(--border-soft);
-            font-size: 12px;
+            background: rgba(2, 6, 23, 0.55);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .what-item:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
         }
 
         .what-item h4 {
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-main);
+        }
+
+        .what-item h4 i {
+            color: #4ade80;
             font-size: 13px;
-            margin-bottom: 4px;
         }
 
         .what-item p {
             font-size: 12px;
-            color: var(--text-muted);
+            line-height: 1.5;
         }
 
-        /* Skills */
-        .skills-grid {
+        /* Experience & Education Timeline */
+        .exp-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+            gap: 18px;
+            align-items: start;
         }
 
-        .skill-card {
-            border-radius: 18px;
-            border: 1px solid var(--border-soft);
-            padding: 12px 14px;
-            background: rgba(15, 23, 42, 0.98);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            box-shadow: 0 10px 24px rgba(0,0,0,0.5);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(34, 197, 94, 0.7);
-            box-shadow: 0 18px 40px rgba(15,23,42,0.9);
-        }
-
-        .skill-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 999px;
-            background: radial-gradient(circle at 30% 0, #22c55e 0, #22d3ee 55%, #4c1d95 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 600;
-            color: #020617;
-            flex-shrink: 0;
-        }
-
-        .skill-content {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .skill-title {
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .skill-text {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* Timeline */
         .timeline {
+            position: relative;
             display: grid;
-            gap: 12px; /* Increased gap for better alignment */
+            gap: 16px;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-cyan), rgba(148, 163, 184, 0.2));
         }
 
         .timeline-item {
-            display: grid;
-            grid-template-columns: 10px auto;
-            gap: 10px;
-            font-size: 12px;
+            position: relative;
+            background: rgba(2, 6, 23, 0.62);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
         }
 
-        .timeline-marker {
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -20px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            border: 2px solid var(--bg);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+        }
+
+        .tl-top {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
         }
 
-        .timeline-marker div {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #22c55e, #22d3ee);
-            margin-top: 5px;
+        .tl-role {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
         }
 
-        .timeline-content {
-            border-radius: 12px;
-            padding: 10px 12px;
-            background: rgba(15,23,42,0.98);
-            border: 1px solid var(--border-soft);
-        }
-
-        .timeline-title {
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .timeline-meta {
+        .tl-date {
+            font-family: var(--font-mono);
             font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
         }
 
-        /* Projects */
+        .tl-company {
+            font-size: 12.5px;
+            color: #67e8f9;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .tl-list {
+            padding-left: 16px;
+            display: grid;
+            gap: 6px;
+            font-size: 12.8px;
+            color: var(--text-muted);
+        }
+
+        .tl-list strong {
+            color: var(--text-secondary);
+        }
+
+        /* Projects Section */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #020617;
+            border-color: transparent;
+        }
+
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .project-card {
-            background: rgba(15, 23, 42, 0.98);
-            border-radius: 16px;
-            padding: 14px 14px 12px;
-            border: 1px solid var(--border-soft);
-            font-size: 12px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
         }
 
-        .project-header {
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-top {
             display: flex;
             justify-content: space-between;
-            gap: 8px;
-            align-items: center;
+            align-items: flex-start;
+            gap: 10px;
         }
 
-        .project-title {
-            font-size: 14px;
-            font-weight: 500;
+        .project-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4ade80;
+            font-size: 16px;
+            flex-shrink: 0;
         }
 
         .project-tag {
-            font-size: 11px;
-            padding: 3px 8px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            padding: 4px 9px;
             border-radius: 999px;
-            background: rgba(22,163,74,0.15);
+            background: rgba(34, 211, 238, 0.1);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            white-space: nowrap;
+        }
+
+        .project-tag.featured {
+            background: rgba(34, 197, 94, 0.14);
             color: #4ade80;
-            border: 1px solid rgba(34,197,94,0.3);
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+
+        .project-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            flex: 1;
         }
 
         .project-meta-row {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-top: auto;
+            padding-top: 6px;
         }
 
         .project-pill {
-            font-size: 10px;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(15,23,42,0.96);
-            border: 1px solid rgba(148,163,184,0.4);
-            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Categorized Skills */
+        .skills-categories {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .skill-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .skill-group-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .sg-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 211, 238, 0.2));
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4ade80;
+            font-size: 14px;
+        }
+
+        .skill-group-title {
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-chip {
+            font-size: 12.5px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+        }
+
+        .skill-chip:hover {
+            border-color: var(--border-hover);
+            color: #86efac;
+            transform: translateY(-1px);
+        }
+
+        /* Resume Banner */
+        .resume-banner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) auto;
+            gap: 24px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(6, 78, 59, 0.28));
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 22px;
+            padding: 26px;
+        }
+
+        .resume-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-top: 12px;
+            list-style: none;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .resume-points li {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .resume-points i {
+            color: #4ade80;
         }
 
         /* Contact */
         .contact-wrapper {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
-            gap: 16px;
-            align-items: start;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 18px;
+            align-items: stretch;
         }
 
         form {
             display: grid;
-            gap: 10px;
+            gap: 12px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
 
         label {
+            display: block;
             font-size: 12px;
-            color: var(--text-muted);
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
         }
 
         input,
         textarea {
             width: 100%;
             border-radius: 12px;
-            border: 1px solid var(--border-soft);
-            padding: 10px 12px;
-            font-size: 13px;
-            background: rgba(15,23,42,0.98);
+            border: 1px solid var(--border);
+            padding: 11px 13px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: rgba(2, 6, 23, 0.72);
             color: var(--text-main);
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
@@ -741,102 +1015,107 @@
 
         input:focus,
         textarea:focus {
-            border-color: #22c55e;
-            box-shadow: 0 0 0 2px rgba(34,197,94,0.2);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
         }
 
         textarea {
             resize: vertical;
-            min-height: 90px;
-        }
-
-        .contact-info {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .contact-info-row {
-            margin-top: 12px;
-            display: grid;
-            gap: 10px;
-        }
-
-        /* Contact hover effects */
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: transform 0.18s ease;
-        }
-
-        .contact-item:hover {
-            transform: translateX(4px);
-        }
-
-        .contact-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            background: rgba(15,23,42,0.98);
-            border: 1px solid rgba(148, 163, 184, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            transition: all 0.18s ease;
-        }
-
-        .contact-item:hover .contact-icon {
-            border-color: #22c55e;
-            color: #22c55e;
-            box-shadow: 0 10px 24px rgba(34,197,94,0.3);
-        }
-
-        .contact-item a {
-            position: relative;
-            transition: color 0.18s ease, transform 0.18s ease;
-        }
-
-        .contact-item a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -2px;
-            width: 0;
-            height: 1px;
-            background: linear-gradient(90deg, #22c55e, #22d3ee);
-            transition: width 0.18s ease;
-        }
-
-        .contact-item:hover a {
-            color: #e5e7eb;
-            transform: translateX(1px);
-        }
-
-        .contact-item:hover a::after {
-            width: 100%;
+            min-height: 104px;
         }
 
         .contact-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
-        /* Toast */
+        .contact-info-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid var(--border);
+            transition: border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--border-hover);
+            transform: translateX(3px);
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4ade80;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .contact-val {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        /* Floating Resume Button */
+        .floating-resume-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #020617;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 16px 36px rgba(34, 197, 94, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-resume-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 44px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Toast & Overlay */
         #toast {
             position: fixed;
             left: 50%;
             bottom: 24px;
             transform: translateX(-50%) translateY(40px);
-            background: #111827;
-            color: #e5e7eb;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            color: #f8fafc;
             padding: 10px 18px;
             border-radius: 999px;
-            font-size: 0.9rem;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            font-size: 13.5px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease, transform 0.3s ease;
@@ -848,17 +1127,17 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Success overlay */
         #success-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
             z-index: 9998;
         }
 
@@ -868,18 +1147,19 @@
         }
 
         .success-box {
-            background: #020617;
+            background: #0b1120;
+            border: 1px solid rgba(34, 197, 94, 0.35);
             padding: 2rem 2.5rem;
             border-radius: 20px;
             text-align: center;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+            box-shadow: var(--shadow-card);
         }
 
         .checkmark {
             font-size: 2.5rem;
             margin-bottom: 0.5rem;
+            color: #4ade80;
             animation: pop 0.4s ease-out;
-            color: #22c55e;
         }
 
         @keyframes pop {
@@ -888,107 +1168,24 @@
             100% { transform: scale(1); }
         }
 
-        /* Scroll reveal base */
+        /* Scroll Reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(26px);
-            transition:
-                opacity 0.7s ease-out,
-                transform 0.7s ease-out;
+            transform: translateY(22px);
+            transition: opacity 0.55s ease-out, transform 0.55s ease-out;
         }
+
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* 3D tilt cards */
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition:
-                transform 0.18s ease-out,
-                box-shadow 0.18s ease-out,
-                border-color 0.18s ease-out;
-            will-change: transform;
-        }
-        .tilt-card.hovered {
-            box-shadow: 0 20px 45px rgba(15,23,42,0.9);
-            border-color: rgba(94, 234, 212, 0.7);
-        }
-
-        /* Resume icon animation */
-        .resume-icon {
-            animation: resumePulse 1.8s infinite ease-in-out;
-        }
-
-        @keyframes resumePulse {
-            0%   { transform: translateY(0); opacity: 1; }
-            50%  { transform: translateY(-3px); opacity: 0.8; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Floating resume button */
-        .floating-resume-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 20;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 9px 14px;
-            border-radius: 999px;
-            background: radial-gradient(circle at 0 0, #22d3ee, #22c55e);
-            color: #020617;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            box-shadow: 0 20px 45px rgba(34,197,94,0.45);
-            cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-        }
-
-        .floating-resume-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 24px 55px rgba(34,197,94,0.6);
-        }
-
-        @media (max-width: 720px) {
-            .floating-resume-btn { display: none; }
-        }
-
-        /* Resume preview section */
-        .resume-preview-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-            gap: 16px;
-            align-items: center;
-        }
-
-        .resume-summary-list {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
-
-        .resume-summary-list li { margin-bottom: 4px; }
-
-        .resume-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(15,23,42,0.98);
-            border: 1px solid rgba(148,163,184,0.4);
-            margin-bottom: 8px;
-        }
-
         /* Footer */
         footer {
-            border-top: 1px solid rgba(148,163,184,0.3);
-            padding: 16px 0 10px;
-            font-size: 11px;
+            border-top: 1px solid var(--border);
+            padding: 22px 0;
+            margin-top: 24px;
+            font-size: 12.5px;
             color: var(--text-muted);
         }
 
@@ -997,101 +1194,133 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
         }
 
         /* Responsive */
-        @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; }
-            .hero-right { justify-content: flex-start; }
-            .grid-2, .contact-wrapper, .resume-preview-grid { grid-template-columns: 1fr; }
+        @media (max-width: 980px) {
+            .hero,
+            .grid-2,
+            .exp-grid,
+            .contact-wrapper,
+            .resume-banner {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid,
+            .skills-categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 740px) {
+            .nav-cta {
+                display: none;
+            }
+            .nav-toggle {
+                display: flex;
+            }
             nav ul {
                 position: absolute;
-                top: 56px;
-                right: 16px;
-                background: rgba(15,23,42,0.99);
-                border-radius: 14px;
-                border: 1px solid rgba(148,163,184,0.4);
-                padding: 10px 14px;
+                top: 66px;
+                right: 20px;
+                background: rgba(11, 17, 32, 0.98);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 10px;
                 display: none;
                 flex-direction: column;
-                gap: 10px;
-                min-width: 170px;
+                align-items: stretch;
+                min-width: 190px;
+                box-shadow: var(--shadow-card);
             }
-            nav ul.open { display: flex; }
-            .nav-toggle { display: block; }
-        }
-
-        @media (max-width: 480px) {
-            .wrapper { padding: 0 12px 40px; }
-            .profile-card { max-width: 100%; }
+            nav ul.open {
+                display: flex;
+            }
+            .projects-grid,
+            .skills-categories,
+            .what-grid,
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .floating-resume-btn {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
+<div class="bg-grid"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <header>
     <div class="nav">
-        <div class="logo">
-            <div class="logo-circle">V</div>
-            <div class="logo-text">Vivek Parmar</div>
-        </div>
+        <a href="#" class="logo">
+            <div class="logo-mark">VP</div>
+            <div class="logo-text-group">
+                <span class="logo-text">Vivek Parmar</span>
+                <span class="logo-sub">Android Developer</span>
+            </div>
+        </a>
         <nav>
-            <div class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></div>
             <ul id="navMenu">
                 <li><a href="#about" class="active">About</a></li>
-                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#resume-preview">Resume</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <a href="VIVEK-PARMAR-RESUEME.pdf" download class="nav-cta">
+                <i class="fas fa-file-arrow-down"></i> Resume
+            </a>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
         </nav>
     </div>
 </header>
 
-<a href="VIVEK-PARMAR-RESUEME.pdf" download class="floating-resume-btn" title="Download Resume">
-    <i class="fas fa-file-arrow-down resume-icon"></i>
-    Resume
+<a href="VIVEK-PARMAR-RESUEME.pdf" download class="floating-resume-btn" title="Download Resume PDF">
+    <i class="fas fa-file-arrow-down"></i>
+    Download Resume
 </a>
 
 <main class="wrapper">
+    <!-- Hero -->
     <section class="hero">
         <div class="reveal visible">
-            <div class="hero-intro-badge">
-                <span><i class="fas fa-code"></i></span>
-                <p>B.Tech (IT) Graduate • Android Application Developer</p>
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>Junior Software Engineer (Android) • Unikwork System LLP</span>
             </div>
-            <h1>Hi, I'm <span>Vivek Parmar</span></h1>
-            <p class="hero-subtitle">Android Application Developer</p>
+
+            <h1>Hi, I'm <span class="gradient-text">Vivek Parmar</span></h1>
+
+            <div class="hero-role">
+                <span>Android Application Developer</span>
+                <span class="mono-chip">Kotlin • Jetpack Compose • MVVM</span>
+            </div>
+
             <p class="hero-text">
-                I build native Android applications using Kotlin, Java, Jetpack Compose, and Firebase.
-                I enjoy designing clean UI, writing structured code and converting ideas into
-                real working apps for everyday use.
+                Results-driven Android Developer with ~1 year of continuous industry experience—promoted from a 6-month internship to full-time Junior Software Engineer. I design and ship production Android apps from scratch, from Play Store–published launchers and accessibility services to AI workflows, interactive maps, and custom Canvas animations.
             </p>
 
             <div class="hero-actions">
                 <a href="#projects" class="btn-primary">
-                    View My Apps <i class="fas fa-arrow-right"></i>
+                    Explore Shipped Apps <i class="fas fa-arrow-right"></i>
                 </a>
-
-                <a href="VIVEK-PARMAR-RESUEME.pdf" class="btn-primary" download>
-                    Download Resume <i class="fas fa-file-arrow-down resume-icon"></i>
+                <a href="VIVEK-PARMAR-RESUEME.pdf" class="btn-ghost" download>
+                    <i class="fas fa-file-arrow-down"></i> Download Resume
                 </a>
-
                 <a href="#contact" class="btn-ghost">
-                    Hire Me / Contact <i class="far fa-paper-plane"></i>
+                    <i class="far fa-paper-plane"></i> Contact Me
                 </a>
             </div>
 
             <div class="social-row">
-                <span>Connect with me</span>
+                <span>Connect:</span>
                 <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/parmar-vivek-670139348" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
+                    <a href="https://www.linkedin.com/in/vivek-parmar-670139348" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
                     <a href="https://github.com/parmarvivek1623" target="_blank" rel="noopener" class="social-icon" title="GitHub">
@@ -1107,440 +1336,430 @@
             </div>
         </div>
 
-        <div class="hero-right reveal tilt-card">
-            <div class="profile-card">
-                <div class="profile-top">
-                    <div class="profile-avatar">
-                        <div class="avatar-circle">V</div>
-                        <div class="avatar-info">
-                            <div class="name">Vivek Parmar</div>
-                            <div class="role">Android Application Developer</div>
-                        </div>
-                    </div>
-                    <div class="status-pill">
-                        <span class="dot">●</span> Open to Work
+        <div class="hero-card reveal visible">
+            <div class="hc-header">
+                <div class="hc-identity">
+                    <div class="hc-avatar">V</div>
+                    <div>
+                        <div class="hc-name">Vivek Parmar</div>
+                        <div class="hc-title">Anand / Vadodara, Gujarat</div>
                     </div>
                 </div>
-                <div class="profile-body">
-                    <p>
-                        Passionate Android developer from Khambhat, Anand (Gujarat, India)
-                        with experience in building industrial and internship projects including
-                        Minimalist Launchers, Smart Farming IoT apps, and local database systems.
-                    </p>
-                    <div class="profile-tags">
-                        <span class="tag">Android Studio</span>
-                        <span class="tag">Kotlin & Java</span>
-                        <span class="tag">Jetpack Compose</span>
-                        <span class="tag">Clean Architecture</span>
-                    </div>
+                <div class="playstore-badge">
+                    <i class="fab fa-google-play"></i> Play Store Shipped
                 </div>
-                <div class="profile-footer">
-                    <div>
-                        <div class="highlight-number">05+</div>
-                        <div>Major Android Apps</div>
-                    </div>
-                    <div>
-                        <div class="highlight-number">B.Tech</div>
-                        <div>IT Graduate</div>
-                    </div>
-                    <div>
-                        <div class="highlight-number">Gujarat</div>
-                        <div>India</div>
-                    </div>
+            </div>
+
+            <div class="hc-snapshot">
+                <div class="hc-snapshot-row">
+                    <span class="hc-label">Current Role</span>
+                    <span class="hc-value">Junior Software Engineer</span>
+                </div>
+                <div class="hc-snapshot-row">
+                    <span class="hc-label">Company</span>
+                    <span class="hc-value">Unikwork System LLP</span>
+                </div>
+                <div class="hc-snapshot-row">
+                    <span class="hc-label">Timeline</span>
+                    <span class="hc-value">01/2026 – Present (Promoted)</span>
+                </div>
+                <div class="hc-snapshot-row">
+                    <span class="hc-label">Education</span>
+                    <span class="hc-value">B.Tech IT • CGPA 7.70</span>
+                </div>
+            </div>
+
+            <div class="hc-tags">
+                <span class="tag">Kotlin</span>
+                <span class="tag">Jetpack Compose</span>
+                <span class="tag">MVVM</span>
+                <span class="tag">Room &amp; StateFlow</span>
+                <span class="tag">WorkManager</span>
+                <span class="tag">AccessibilityService</span>
+            </div>
+
+            <div class="hc-stats">
+                <div class="stat-box">
+                    <div class="stat-num">5+</div>
+                    <div class="stat-label">Production Apps</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">~1 Yr</div>
+                    <div class="stat-label">Industry Exp</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">Live</div>
+                    <div class="stat-label">Google Play</div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- About -->
     <section id="about" class="reveal">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">Short intro about who I am and what I do.</p>
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">01 // Overview</div>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <p class="section-subtitle">End-to-end native Android engineering—from Figma-matched UI to resilient background services and Play Store deployment.</p>
+        </div>
 
         <div class="grid-2">
-            <div class="card tilt-card">
-                <div class="card-title">Android Developer & Problem Solver</div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-mobile-screen-button" style="color:#4ade80;"></i> Production-Focused Android Engineer</div>
                 <p>
-                    I am a B.Tech (Information Technology) graduate who loves building performance-optimized Android applications from scratch. I enjoy working on both the UI design and logical systems of applications—from fluid XML/Compose layouts to robust native architectures.
+                    I am a B.Tech (Information Technology) graduate from A.D. Patel Institute of Technology who specializes in building and shipping production-ready Android applications from scratch.
                 </p>
-                <p style="margin-top: 6px;">
-                    Having successfully built custom production-ready features during my 6-month industry internship, I am looking for full-time opportunities where I can learn from senior developers and contribute to scaling real-world mobile platforms.
+                <p style="margin-top: 10px;">
+                    After completing a 6-month Android Developer Internship at <strong>Unikwork System LLP (Vadodara)</strong>—where I engineered <strong>Void Minimalist Launcher</strong> for Google Play Store release—I was promoted to a full-time <strong>Junior Software Engineer (Android Developer)</strong>, shipping multiple apps including <strong>AR Drawing</strong>, <strong>Travel Diary</strong>, <strong>Invitation Card Maker</strong>, and <strong>DoodleNest</strong>.
                 </p>
                 <div class="pill-row">
-                    <span class="pill">Clean & Simple UI</span>
-                    <span class="pill">Curious & Fast Learner</span>
-                    <span class="pill">Team Collaboration</span>
-                    <span class="pill">Problem Solving</span>
+                    <span class="pill">Kotlin-First Development</span>
+                    <span class="pill">Clean MVVM Architecture</span>
+                    <span class="pill">OEM Background Resilience</span>
+                    <span class="pill">Play Store Release Ready</span>
                 </div>
             </div>
 
-            <div class="card tilt-card">
-                <div class="card-title">What I’m Doing</div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-layer-group" style="color:#22d3ee;"></i> Core Engineering Focus</div>
                 <div class="what-grid">
                     <div class="what-item">
-                        <h4><i class="fas fa-mobile-alt"></i> Android Apps</h4>
-                        <p>Creating native Android apps using Kotlin, Java, and Android Studio.</p>
+                        <h4><i class="fas fa-wand-magic-sparkles"></i> Modern Android UI</h4>
+                        <p>Jetpack Compose, XML, ConstraintLayout, ViewBinding, edge-to-edge &amp; custom Canvas animations.</p>
                     </div>
                     <div class="what-item">
-                        <h4><i class="fas fa-database"></i> App Data & Storage</h4>
-                        <p>Using SQLite, Firebase, Room DB, and SharedPreferences.</p>
+                        <h4><i class="fas fa-cubes"></i> MVVM &amp; State</h4>
+                        <p>Room DB, ViewModel, StateFlow, DiffUtil, Coroutines, and structured local persistence.</p>
                     </div>
                     <div class="what-item">
-                        <h4><i class="fas fa-paint-brush"></i> Mobile UI Design</h4>
-                        <p>Designing modern and scalable screens using Jetpack Compose.</p>
+                        <h4><i class="fas fa-gears"></i> System &amp; Background</h4>
+                        <p>Custom AccessibilityService, UsageStatsManager, WorkManager, AlarmManager, and START_STICKY.</p>
                     </div>
                     <div class="what-item">
-                        <h4><i class="fas fa-network-wired"></i> API & Networking</h4>
-                        <p>Integrating REST APIs using Retrofit and handling asynchronous logic.</p>
+                        <h4><i class="fas fa-brain"></i> AI, Maps &amp; APIs</h4>
+                        <p>AI card/animation workflows, interactive map discovery, Retrofit REST APIs, and Firebase.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="skills" class="reveal">
-        <h2 class="section-title">Skills</h2>
-        <p class="section-subtitle">Technologies and tools I work with.</p>
+    <!-- Experience & Education -->
+    <section id="experience" class="reveal">
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">02 // Career &amp; Academics</div>
+                <h2 class="section-title">Experience &amp; Education</h2>
+            </div>
+            <p class="section-subtitle">Continuous industry experience from internship to full-time promotion, backed by a B.Tech in IT.</p>
+        </div>
 
-        <div class="card tilt-card">
-            <div class="skills-grid">
-                
-                <div class="skill-card">
-                    <div class="skill-icon">KT</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Kotlin</div>
-                        <div class="skill-text">Modern Android, Coroutines</div>
+        <div class="exp-grid">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-briefcase" style="color:#4ade80;"></i> Work Experience</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="tl-top">
+                            <div class="tl-role">Junior Software Engineer (Android Developer)</div>
+                            <span class="tl-date">07/2026 – Present</span>
+                        </div>
+                        <div class="tl-company">Unikwork System LLP • Vadodara, Gujarat • Full-Time (Promoted from Intern)</div>
+                        <ul class="tl-list">
+                            <li><strong>AR Drawing:</strong> Developed an augmented reality drawing application enabling users to trace and create artwork on screen.</li>
+                            <li><strong>Travel Diary:</strong> Built a location-based travel journaling app to capture photos, write reviews, upload place entries, and discover community-shared locations on an interactive map.</li>
+                            <li><strong>Invitation Card Maker:</strong> Created a customizable card generator supporting pre-built templates and AI-powered multi-card generation from event details.</li>
+                            <li><strong>DoodleNest:</strong> Engineered a children’s digital art book app where parents and children organize drawings in books and animate artwork using AI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="tl-top">
+                            <div class="tl-role">Android Developer Intern (6 Months)</div>
+                            <span class="tl-date">01/2026 – 06/2026</span>
+                        </div>
+                        <div class="tl-company">Unikwork System LLP • Vadodara, Gujarat</div>
+                        <ul class="tl-list">
+                            <li>Built <strong>Void Minimalist Launcher</strong> in Kotlin with an app drawer, real-time search, and minimalist UI using ConstraintLayout and ViewBinding.</li>
+                            <li>Developed a custom <strong>AccessibilityService</strong> for real-time app monitoring with schedule-based and timer-based blocking via Coroutines and AlarmManager, paired with screen-time tracking using <strong>UsageStatsManager</strong>.</li>
+                            <li>Designed a multi-step onboarding and paywall flow with pixel-perfect Figma-matched UI and edge-to-edge layouts.</li>
+                            <li>Ensured background resilience across OEM devices via <strong>START_STICKY</strong>, <strong>AlarmManager</strong>, and <strong>WorkManager</strong>, following clean MVVM (Room, ViewModel, StateFlow, DiffUtil) for Google Play Store release.</li>
+                        </ul>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">JC</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Jetpack Compose</div>
-                        <div class="skill-text">Declarative Native UI</div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-graduation-cap" style="color:#22d3ee;"></i> Education &amp; Credentials</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="tl-top">
+                            <div class="tl-role">B.Tech in Information Technology</div>
+                            <span class="tl-date">09/2023 – 05/2026</span>
+                        </div>
+                        <div class="tl-company">A.D. Patel Institute of Technology • CGPA: 7.70</div>
+                        <ul class="tl-list">
+                            <li>Participated in <strong>CVMU Hackathon 3.0</strong>.</li>
+                            <li>Built an end-to-end IoT &amp; Android <strong>Smart Farming Solution</strong> using IoT sensors and Firebase.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="tl-top">
+                            <div class="tl-role">Certificates</div>
+                        </div>
+                        <div class="tl-company">Verified Technical Foundations</div>
+                        <ul class="tl-list">
+                            <li>Android Application Development</li>
+                            <li>Java Programming for Beginner</li>
+                            <li>Programming in C++</li>
+                            <li>Computer and Programming • CCC</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="tl-top">
+                            <div class="tl-role">Languages</div>
+                        </div>
+                        <ul class="tl-list">
+                            <li>English, Hindi, Gujarati</li>
+                        </ul>
                     </div>
                 </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">AS</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Android Studio</div>
-                        <div class="skill-text">Activities, Intents, Services</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">J</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Java</div>
-                        <div class="skill-text">Core, OOP, Android APIs</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">API</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Retrofit</div>
-                        <div class="skill-text">REST APIs, Networking</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">XML</div>
-                    <div class="skill-content">
-                        <div class="skill-title">XML Layout</div>
-                        <div class="skill-text">ConstraintLayout, Custom UI</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">DB</div>
-                    <div class="skill-content">
-                        <div class="skill-title">SQLite</div>
-                        <div class="skill-text">Local DB, CRUD</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">FB</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Firebase</div>
-                        <div class="skill-text">Realtime DB, Basics of Auth</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">Git</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Git &amp; GitHub</div>
-                        <div class="skill-text">Version Control, Collaboration</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">C++</div>
-                    <div class="skill-content">
-                        <div class="skill-title">C++</div>
-                        <div class="skill-text">Programming Basics, Logic</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">LX</div>
-                    <div class="skill-content">
-                        <div class="skill-title">Linux &amp; Shell</div>
-                        <div class="skill-text">Basic commands &amp; scripting</div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
+    <!-- Projects -->
     <section id="projects" class="reveal">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Some of my main Android and IoT projects.</p>
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">03 // Shipped Work</div>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+                <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+                <button type="button" class="filter-btn" data-filter="production">Production Apps</button>
+                <button type="button" class="filter-btn" data-filter="ai">AI &amp; AR</button>
+                <button type="button" class="filter-btn" data-filter="system">System &amp; IoT</button>
+            </div>
+        </div>
 
         <div class="projects-grid">
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Void: Minimalist Launcher</div>
-                        <div class="project-tag">Android • Internship Project</div>
-                    </div>
+            <article class="project-card" data-category="production system">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fab fa-google-play"></i></div>
+                    <span class="project-tag featured">Published on Play Store</span>
                 </div>
-                <p>
-                    A clean, distraction-free home screen replacement app developed to minimize phone addiction. Focuses on ultra-low resource usage, fluid gesture controls, clean custom layout animations, and rigorous performance optimizations.
+                <h3 class="project-title">Void Minimalist Launcher</h3>
+                <p class="project-desc">
+                    Minimalist Android home-screen launcher with built-in screen-time management, app drawer with real-time search, schedule/timer app blocking via custom AccessibilityService, UsageStatsManager tracking, and multi-step onboarding with paywall.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">Launcher Architecture</span>
-                    <span class="project-pill">Custom Animations</span>
-                    <span class="project-pill">Performance Tuning</span>
+                    <span class="project-pill">Kotlin</span>
+                    <span class="project-pill">MVVM</span>
+                    <span class="project-pill">AccessibilityService</span>
+                    <span class="project-pill">Room</span>
+                    <span class="project-pill">WorkManager</span>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Smart Farming Solution</div>
-                        <div class="project-tag">IoT & Android • Firebase</div>
-                    </div>
+            <article class="project-card" data-category="production ai">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fas fa-pen-nib"></i></div>
+                    <span class="project-tag">Production App</span>
                 </div>
-                <p>
-                    IoT-based Smart Farming Solution where sensors send data to Firebase and
-                    an Android app displays live field status, environment data and alerts
-                    to help automate and monitor agricultural activities.
+                <h3 class="project-title">AR Drawing</h3>
+                <p class="project-desc">
+                    Augmented reality drawing application enabling users to project guides and trace artwork directly on screen with responsive drawing tools and smooth real-time canvas interaction.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">ESP32 & Sensors</span>
-                    <span class="project-pill">Firebase RTDB</span>
-                    <span class="project-pill">Real-time UI</span>
+                    <span class="project-pill">Android AR</span>
+                    <span class="project-pill">Custom Canvas</span>
+                    <span class="project-pill">Kotlin</span>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Expense Tracker App</div>
-                        <div class="project-tag">Android • Local Storage</div>
-                    </div>
+            <article class="project-card" data-category="production">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fas fa-map-location-dot"></i></div>
+                    <span class="project-tag">Production App</span>
                 </div>
-                <p>
-                    Android app to track daily expenses, categorize spending, manage wallet
-                    balance and visualize data using charts and a simple dashboard.
+                <h3 class="project-title">Travel Diary</h3>
+                <p class="project-desc">
+                    Location-based travel journaling application allowing users to capture photos, write reviews, upload place entries, and discover community-shared travel spots on an interactive map.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">RecyclerView</span>
-                    <span class="project-pill">SQLite / Room</span>
-                    <span class="project-pill">Data Visualization</span>
+                    <span class="project-pill">Interactive Maps</span>
+                    <span class="project-pill">Media Upload</span>
+                    <span class="project-pill">REST API</span>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Fitness Tracker App</div>
-                        <div class="project-tag">Android • Sensors</div>
-                    </div>
+            <article class="project-card" data-category="production ai">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fas fa-wand-sparkles"></i></div>
+                    <span class="project-tag">AI Workflow</span>
                 </div>
-                <p>
-                    Fitness app with step counting, distance & calorie calculation, daily
-                    water intake tracking and goals using mobile sensors and local storage.
+                <h3 class="project-title">Invitation Card Maker</h3>
+                <p class="project-desc">
+                    Customizable card generation app supporting both pre-built templates and AI-powered card creation from user-entered event details, complete with multi-card generation capabilities.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">Sensors</span>
-                    <span class="project-pill">SharedPreferences</span>
-                    <span class="project-pill">Dashboard UI</span>
+                    <span class="project-pill">AI Generation</span>
+                    <span class="project-pill">Templates UI</span>
+                    <span class="project-pill">Kotlin</span>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Music Player App</div>
-                        <div class="project-tag">Android • Media</div>
-                    </div>
+            <article class="project-card" data-category="production ai">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fas fa-book-open"></i></div>
+                    <span class="project-tag">AI + Kids UX</span>
                 </div>
-                <p>
-                    Local music player that scans songs from device storage, groups them
-                    by folder, shows album art, supports seek bar and background playback.
+                <h3 class="project-title">DoodleNest</h3>
+                <p class="project-desc">
+                    Children’s digital art book application where parents and children save drawings into organized books and bring static artwork to life using AI-powered animation workflows.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">MediaPlayer</span>
-                    <span class="project-pill">Foreground Service</span>
-                    <span class="project-pill">Glide</span>
+                    <span class="project-pill">AI Animation</span>
+                    <span class="project-pill">Canvas Art</span>
+                    <span class="project-pill">Local Storage</span>
                 </div>
-            </div>
+            </article>
 
-            <div class="project-card tilt-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Ride-sharing Prototype</div>
-                        <div class="project-tag">Android • Firebase</div>
-                    </div>
+            <article class="project-card" data-category="system">
+                <div class="project-top">
+                    <div class="project-icon"><i class="fas fa-seedling"></i></div>
+                    <span class="project-tag">IoT &amp; Android</span>
                 </div>
-                <p>
-                    Prototype ride-sharing app with login, user/driver flows, Google Maps,
-                    ride listing using RecyclerView and basic real-time ride updates.
+                <h3 class="project-title">Smart Farming Solution</h3>
+                <p class="project-desc">
+                    End-to-end IoT and Android-based agricultural automation system integrating field sensors with Firebase and an Android client to monitor conditions and automate farm operations.
                 </p>
                 <div class="project-meta-row">
-                    <span class="project-pill">Google Maps SDK</span>
+                    <span class="project-pill">IoT Sensors</span>
                     <span class="project-pill">Firebase</span>
-                    <span class="project-pill">Networking</span>
+                    <span class="project-pill">Android</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="reveal">
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">04 // Tech Stack</div>
+                <h2 class="section-title">Technical Skills</h2>
+            </div>
+            <p class="section-subtitle">Core languages, Android architecture components, and production tooling used daily.</p>
+        </div>
+
+        <div class="skills-categories">
+            <div class="skill-group">
+                <div class="skill-group-head">
+                    <div class="sg-icon"><i class="fas fa-code"></i></div>
+                    <div class="skill-group-title">Languages &amp; UI</div>
+                </div>
+                <div class="skill-chips">
+                    <span class="skill-chip">Kotlin</span>
+                    <span class="skill-chip">Jetpack Compose</span>
+                    <span class="skill-chip">Java</span>
+                    <span class="skill-chip">XML Layouts</span>
+                    <span class="skill-chip">ConstraintLayout</span>
+                    <span class="skill-chip">ViewBinding</span>
+                    <span class="skill-chip">Custom Canvas</span>
+                    <span class="skill-chip">Edge-to-Edge UI</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-group-head">
+                    <div class="sg-icon"><i class="fas fa-database"></i></div>
+                    <div class="skill-group-title">Architecture &amp; Storage</div>
+                </div>
+                <div class="skill-chips">
+                    <span class="skill-chip">MVVM Architecture</span>
+                    <span class="skill-chip">Room Database</span>
+                    <span class="skill-chip">SQLite</span>
+                    <span class="skill-chip">Firebase</span>
+                    <span class="skill-chip">ViewModel</span>
+                    <span class="skill-chip">StateFlow</span>
+                    <span class="skill-chip">DiffUtil</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-group-head">
+                    <div class="sg-icon"><i class="fas fa-toolbox"></i></div>
+                    <div class="skill-group-title">Tools, APIs &amp; Services</div>
+                </div>
+                <div class="skill-chips">
+                    <span class="skill-chip">Android Studio</span>
+                    <span class="skill-chip">Coroutines</span>
+                    <span class="skill-chip">Retrofit</span>
+                    <span class="skill-chip">WorkManager</span>
+                    <span class="skill-chip">AlarmManager</span>
+                    <span class="skill-chip">AccessibilityService</span>
+                    <span class="skill-chip">UsageStatsManager</span>
+                    <span class="skill-chip">Git &amp; GitHub</span>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Resume Overview -->
     <section id="resume-preview" class="reveal">
-        <h2 class="section-title">Resume Overview</h2>
-        <p class="section-subtitle">Quick snapshot of my resume. You can download the full PDF below.</p>
-
-        <div class="card tilt-card">
-            <div class="resume-preview-grid">
-                <div>
-                    <div class="resume-badge">
-                        <i class="fas fa-id-card"></i>
-                        Android Application Developer
-                    </div>
-                    <p>
-                        I am a B.Tech (IT) graduate specializing in modern Android development.
-                        My resume highlights multiple Android applications (industry + internship),
-                        strong core programming skills (Kotlin, Java), and hands-on work with Jetpack Compose,
-                        Firebase, custom launchers, and clean design patterns.
-                    </p>
-                    <ul class="resume-summary-list">
-                        <li>🎓 <strong>Education:</strong> B.Tech IT</li>
-                        <li>📱 <strong>Expertise:</strong> Kotlin, Jetpack Compose, Java, Retrofit, Firebase</li>
-                        <li>🧠 <strong>Strengths:</strong> Modern UI paradigms, resource-optimized code, teamwork</li>
-                        <li>🚀 <strong>Looking for:</strong> Android / Mobile App Developer Full-time Roles</li>
-                    </ul>
-                </div>
-                <div style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
-                    <p style="font-size:12px; color:var(--text-muted);">
-                        Want to see full details (projects, skills, education, certifications)?
-                        Download my latest resume in PDF format.
-                    </p>
-                    <a href="VIVEK-PARMAR-RESUEME.pdf" download class="btn-primary" style="align-self:flex-start;">
-                        Download Resume PDF
-                        <i class="fas fa-file-arrow-down resume-icon"></i>
-                    </a>
-                </div>
+        <div class="resume-banner">
+            <div>
+                <div class="section-kicker">05 // Curriculum Vitae</div>
+                <h2 class="section-title" style="margin-bottom: 8px;">Ready for Full-Time Android Roles</h2>
+                <p style="font-size: 13.5px; color: var(--text-secondary);">
+                    Download my full resume PDF for complete details on my work at Unikwork System LLP, Play Store release experience, shipped apps, and education.
+                </p>
+                <ul class="resume-points">
+                    <li><i class="fas fa-check-circle"></i> ~1 Year Industry Experience (6m Intern + Full-Time)</li>
+                    <li><i class="fas fa-check-circle"></i> 5+ Production Android Apps</li>
+                    <li><i class="fas fa-check-circle"></i> B.Tech IT (CGPA 7.70)</li>
+                </ul>
+            </div>
+            <div>
+                <a href="VIVEK-PARMAR-RESUEME.pdf" download class="btn-primary">
+                    <i class="fas fa-file-arrow-down"></i> Download Resume PDF
+                </a>
             </div>
         </div>
     </section>
 
-    <section id="resume" class="reveal">
-        <h2 class="section-title">Education & Experience</h2>
-        <p class="section-subtitle">Academic background and internship experience.</p>
-
-        <div class="grid-2">
-            <div class="card tilt-card">
-                <div class="card-title">Education</div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><div></div></div>
-                        <div class="timeline-content">
-                            <div class="timeline-title">B.Tech in Information Technology</div>
-                            <div class="timeline-meta">
-                                A.D. Patel Institute of Technology<br />
-                                CVMU Hackathon 3.0 Participant
-                            </div>
-                            <p>
-                                Studied core subjects like Data Structures, DBMS, Operating Systems,
-                                and Mobile Architecture with an active focus on native Android ecosystems.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card tilt-card">
-                <div class="card-title">Internship & Experience</div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><div></div></div>
-                        <div class="timeline-content">
-                            <div class="timeline-title">Android Developer Intern (6 Months)</div>
-                            <div class="timeline-meta">
-                                UNIKWORK SYSTEM LLP
-                            </div>
-                            <p>
-                                Engineered the <strong>Void: Minimalist Launcher</strong> app from the ground up using Java and XML layouts. Implemented high-performance home-intercept scripts, system interaction layers, and sleek custom view animations while managing strict memory constraints.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><div></div></div>
-                        <div class="timeline-content">
-                            <div class="timeline-title">Android Application Development Intern</div>
-                            <div class="timeline-meta">
-                                CODTECH IT Solution Pvt. Ltd • Remote, Hyderabad<br />
-                                05/2025 – 06/2025
-                            </div>
-                            <p>
-                                Worked on building various standalone core applications applying version control tools, background threads, and local data stores.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-marker"><div></div></div>
-                        <div class="timeline-content">
-                            <div class="timeline-title">Certifications</div>
-                            <div class="timeline-meta">
-                                Android, Java, C++, Linux & more
-                            </div>
-                            <p>
-                                Android Application Developer Intern, Java Programming for Beginners,
-                                Android Application Development, Programming in C++, Computer & Programming,
-                                Introduction to Linux Command & Shell Scripting.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- Contact -->
     <section id="contact" class="reveal">
-        <h2 class="section-title">Contact</h2>
-        <p class="section-subtitle">Let’s discuss opportunities or app ideas.</p>
+        <div class="section-head">
+            <div>
+                <div class="section-kicker">06 // Get In Touch</div>
+                <h2 class="section-title">Contact</h2>
+            </div>
+            <p class="section-subtitle">Open to Android Developer roles and engineering discussions in Vadodara, Anand, or across India.</p>
+        </div>
 
         <div class="contact-wrapper">
-            <div class="card tilt-card">
+            <div class="card">
+                <div class="card-title"><i class="far fa-paper-plane" style="color:#4ade80;"></i> Send a Message</div>
                 <form id="contact-form">
-                    <div>
-                        <label for="name">Name</label>
-                        <input id="name" name="name" type="text" placeholder="Your Name" required />
-                    </div>
-                    <div>
-                        <label for="email">Email</label>
-                        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                    <div class="form-row-2">
+                        <div>
+                            <label for="name">Name</label>
+                            <input id="name" name="name" type="text" placeholder="Your Name" required />
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                        </div>
                     </div>
                     <div>
                         <label for="subject">Subject</label>
-                        <input id="subject" name="subject" type="text" placeholder="Job / Project / Inquiry" required />
+                        <input id="subject" name="subject" type="text" placeholder="Android Developer Role / Opportunity" required />
                     </div>
                     <div>
                         <label for="message">Message</label>
@@ -1554,71 +1773,58 @@
                         </button>
 
                         <button type="button" id="whatsappBtn" class="btn-ghost">
-                            <span>Contact via WhatsApp</span>
+                            <span>WhatsApp</span>
                             <i class="fab fa-whatsapp"></i>
                         </button>
                     </div>
                 </form>
             </div>
 
-            <div class="card contact-info tilt-card">
-                <div class="card-title">Let’s Connect</div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-address-card" style="color:#22d3ee;"></i> Direct Contact</div>
                 <p>
-                    I am open to Android / Mobile App Development full-time roles.
-                    If you think I can add value to your team or project, feel free to reach out
-                    using any of the options below.
+                    Prefer email, phone, or LinkedIn? Reach out directly using any of the channels below.
                 </p>
-                <div class="contact-info-row">
-                    <div class="contact-item">
+                <div class="contact-info-list">
+                    <a class="contact-item" href="mailto:vp828227@gmail.com">
                         <div class="contact-icon"><i class="far fa-envelope"></i></div>
                         <div>
-                            <div style="font-size: 12px; color: var(--text-main);">Email</div>
-                            <div>
-                                <a href="mailto:vp828227@gmail.com">vp828227@gmail.com</a>
-                            </div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-val">vp828227@gmail.com</div>
                         </div>
-                    </div>
-                    <div class="contact-item">
+                    </a>
+
+                    <a class="contact-item" href="https://wa.me/917567658495" target="_blank" rel="noopener">
                         <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
                         <div>
-                            <div style="font-size: 12px; color: var(--text-main);">WhatsApp / Call</div>
-                            <div>
-                                <a href="https://wa.me/917567658495" target="_blank" rel="noopener">
-                                    (+91) 75676-58495
-                                </a>
-                            </div>
+                            <div class="contact-label">Phone / WhatsApp</div>
+                            <div class="contact-val">+91 75676 58495</div>
                         </div>
-                    </div>
+                    </a>
+
                     <div class="contact-item">
                         <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
                         <div>
-                            <div style="font-size: 12px; color: var(--text-main);">Address</div>
-                            <div>Khambhat, Anand, Gujarat, India</div>
+                            <div class="contact-label">Location</div>
+                            <div class="contact-val">Anand &amp; Vadodara, Gujarat, India</div>
                         </div>
                     </div>
-                    <div class="contact-item">
+
+                    <a class="contact-item" href="https://www.linkedin.com/in/vivek-parmar-670139348" target="_blank" rel="noopener">
                         <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
                         <div>
-                            <div style="font-size: 12px; color: var(--text-main);">LinkedIn</div>
-                            <div>
-                                <a href="https://www.linkedin.com/in/parmar-vivek-670139348"
-                                   target="_blank" rel="noopener">
-                                    parmar-vivek
-                                </a>
-                            </div>
+                            <div class="contact-label">LinkedIn</div>
+                            <div class="contact-val">vivek-parmar-670139348</div>
                         </div>
-                    </div>
-                    <div class="contact-item">
+                    </a>
+
+                    <a class="contact-item" href="https://github.com/parmarvivek1623" target="_blank" rel="noopener">
                         <div class="contact-icon"><i class="fab fa-github"></i></div>
                         <div>
-                            <div style="font-size: 12px; color: var(--text-main);">GitHub</div>
-                            <div>
-                                <a href="https://github.com/parmarvivek1623" target="_blank" rel="noopener">
-                                    @parmarvivek1623
-                                </a>
-                            </div>
+                            <div class="contact-label">GitHub</div>
+                            <div class="contact-val">@parmarvivek1623</div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1627,8 +1833,8 @@
 
         <div id="success-overlay">
             <div class="success-box">
-                <div class="checkmark">✔</div>
-                <p>Message Sent Successfully!</p>
+                <div class="checkmark"><i class="fas fa-circle-check"></i></div>
+                <p style="font-weight: 600;">Message Sent Successfully!</p>
             </div>
         </div>
     </section>
@@ -1637,7 +1843,7 @@
 <footer>
     <div class="wrapper">
         <div>© <span id="year"></span> Vivek Parmar. All rights reserved.</div>
-        <div>Built with ❤️ using HTML, CSS, JS & a lot of Android love.</div>
+        <div>Android Application Developer • Kotlin &amp; Jetpack Compose</div>
     </div>
 </footer>
 
@@ -1645,35 +1851,43 @@
     // Mobile nav toggle
     const navToggle = document.getElementById("navToggle");
     const navMenu = document.getElementById("navMenu");
-    navToggle.addEventListener("click", () => {
-        navMenu.classList.toggle("open");
-    });
-
-    document.querySelectorAll("#navMenu a").forEach(link => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("open");
+    if (navToggle && navMenu) {
+        navToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
         });
-    });
 
-    // Highlight active nav on scroll
+        document.querySelectorAll("#navMenu a").forEach(link => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("open");
+            });
+        });
+    }
+
+    // Scroll progress bar & active nav link
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll("#navMenu a");
+    const scrollProgress = document.getElementById("scrollProgress");
 
     window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && docHeight > 0) {
+            scrollProgress.style.width = Math.min(100, (scrollTop / docHeight) * 100) + "%";
+        }
+
         let currentId = "";
         sections.forEach(section => {
             const rect = section.getBoundingClientRect();
-            if (rect.top <= 110 && rect.bottom >= 130) {
+            if (rect.top <= 140 && rect.bottom >= 140) {
                 currentId = section.id;
             }
         });
 
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href") === "#" + currentId) {
-                link.classList.add("active");
-            }
-        });
+        if (currentId) {
+            navLinks.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+            });
+        }
     });
 
     // Scroll reveal
@@ -1687,9 +1901,7 @@
                 }
             });
         },
-        {
-            threshold: 0.15
-        }
+        { threshold: 0.12 }
     );
 
     revealItems.forEach(item => {
@@ -1698,37 +1910,39 @@
         }
     });
 
-    // 3D tilt effect
-    const tiltCards = document.querySelectorAll(".tilt-card");
-    tiltCards.forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rotateY = ((x / rect.width) - 0.5) * 16;
-            const rotateX = ((y / rect.height) - 0.5) * -16;
-            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-            card.classList.add("hovered");
-        });
+    // Project category filter
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
 
-        card.addEventListener("mouseleave", () => {
-            card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0)";
-            card.classList.remove("hovered");
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            projectCards.forEach(card => {
+                const categories = (card.getAttribute("data-category") || "").split(" ");
+                if (filter === "all" || categories.includes(filter)) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
         });
     });
 
-    // Set year
+    // Set footer year
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // ===============================
     // CONTACT FORM + GOOGLE SHEET + TOAST + WHATSAPP
     // ===============================
-
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQB6GLCGxLyTzf0bHTQ4zStTqAdzq9MIbLatEke02vwtMdvxQRTEYZm2BvwW-6-JNY/exec";
-    const WHATSAPP_NUMBER = "+917567658495";
+    const WHATSAPP_NUMBER = "917567658495";
 
     const contactForm = document.getElementById("contact-form");
     const sendBtn = document.getElementById("sendBtn");
+    const sendBtnLabel = sendBtn ? sendBtn.querySelector("span") : null;
     const whatsappBtn = document.getElementById("whatsappBtn");
     const toast = document.getElementById("toast");
     const successOverlay = document.getElementById("success-overlay");
@@ -1755,8 +1969,8 @@
             e.preventDefault();
 
             sendBtn.disabled = true;
-            const oldText = sendBtn.textContent;
-            sendBtn.textContent = "Sending...";
+            const oldText = sendBtnLabel ? sendBtnLabel.textContent : "Send Message";
+            if (sendBtnLabel) sendBtnLabel.textContent = "Sending...";
 
             const formData = new FormData(contactForm);
 
@@ -1767,7 +1981,7 @@
                 .then((res) => {
                     try {
                         return res.json();
-                    } catch (e) {
+                    } catch (err) {
                         return { status: "success" };
                     }
                 })
@@ -1786,7 +2000,7 @@
                 })
                 .finally(() => {
                     sendBtn.disabled = false;
-                    sendBtn.textContent = oldText;
+                    if (sendBtnLabel) sendBtnLabel.textContent = oldText;
                 });
         });
     }
@@ -1799,7 +2013,7 @@
             const message = document.getElementById("message")?.value || "";
 
             const textLines = [
-                "Hello, I visited your portfolio.",
+                "Hello Vivek, I visited your portfolio.",
                 "",
                 "Name: " + name,
                 "Email: " + email,
@@ -1811,7 +2025,7 @@
 
             const encoded = encodeURIComponent(textLines.join("\n"));
             const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encoded;
-            window.open(url, "_blank");
+            window.open(url, "_blank", "noopener");
         });
     }
 </script>
